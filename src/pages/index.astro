@@ -1,0 +1,29 @@
+---
+// Homepage. Which sections appear, and in what order, is set by
+// "homepage_sections" in content/site.yaml. No need to edit this file.
+import '../styles/home.css';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import SelectedProjects from '../components/sections/SelectedProjects.astro';
+import DefenseVideo from '../components/sections/DefenseVideo.astro';
+import News from '../components/sections/News.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { getSite } from '../lib/content';
+
+const SECTIONS = {
+  hero: Hero,
+  about: About,
+  selected_projects: SelectedProjects,
+  defense_video: DefenseVideo,
+  news: News,
+  gallery: Gallery,
+};
+const site = await getSite();
+---
+<Base page="index">
+  {site.homepage_sections.map((name) => {
+    const Section = SECTIONS[name];
+    return <Section />;
+  })}
+</Base>

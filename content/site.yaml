@@ -1,0 +1,79 @@
+# Site-wide settings: identity, contact links, navigation and homepage layout.
+
+name: Damiano Sgarbossa
+site_title: Damiano Sgarbossa, PhD
+headline: AI Scientist at the Botnar Institute of Immune Engineering (BIIE), Basel
+tagline: Deep Learning for Protein Design & Immunology.
+kicker: AI Scientist @ BIIE            # small label above your name on the homepage
+
+# "At a glance" card next to the bio on the homepage. Add, remove or reorder rows freely.
+facts:
+  - { label: Now,      value: "AI Scientist, BIIE" }
+  - { label: PhD,      value: "EPFL, 2025" }
+  - { label: MSc,      value: "Physics, Padova" }
+  - { label: Award,    value: "Best paper, ICML WS 2024" }
+  - { label: Based in, value: "Zurich, Switzerland" }
+
+emails:
+  - damianosg96@gmail.com
+  - damiano.sgarbossa@immune.engineering
+
+social:
+  - { label: Google Scholar, url: "https://scholar.google.com/citations?user=KLbJYOYAAAAJ&hl=en" }
+  - { label: LinkedIn,       url: "https://www.linkedin.com/in/damiano-sgarbossa/" }
+  - { label: X / Twitter,    url: "https://x.com/damiano_sga" }
+  - { label: GitHub,         url: "https://github.com/damiano-sg" }
+  - { label: ORCID,          url: "https://orcid.org/0000-0002-7878-6061" }
+
+# Projects page footer button: "Go to Google Scholar for a complete list of all my publications"
+all_publications_link: "https://scholar.google.com/citations?user=KLbJYOYAAAAJ&hl=en"
+
+# Buttons under your name on the homepage, in this order.
+# Use "cv", "email", or the label of any entry under "social" above.
+hero_links: [cv, Google Scholar, GitHub, LinkedIn, email]
+
+# Number of news items shown before the "Show all" button.
+news_visible: 5
+
+# Intro line at the top of the Projects page.
+projects_intro: >-
+  Research from my PhD and beyond. Each project links to the paper and code and,
+  where available, a recorded talk or the slides.
+
+cv:
+  full:  docs/Damiano-Sgarbossa-CV.pdf               # generated from curriculum_vitae/cv-full.md
+  short: docs/Damiano-Sgarbossa-CV-short.pdf         # generated from curriculum_vitae/cv-short.md
+
+# Homepage sections, top to bottom. Reorder lines to reorder sections;
+# delete a line (or put "# " in front of it) to hide that section.
+# Available: hero, about, selected_projects, defense_video, news, gallery
+homepage_sections:
+  - hero
+  - about
+  - selected_projects
+  - defense_video
+  - news
+  - gallery
+
+nav:
+  - { label: About,            page: index }
+  - { label: Curriculum Vitae, page: cv }
+  - { label: Projects,         page: projects }
+  - { label: Resources,        page: resources }
+
+banner_image: assets/img/banner/molecular-banner.jpg
+banner_credit:                                         # RCSB PDB-101 images are CC BY 4.0: credit is required
+  text: "Banner illustration: RCSB Protein Data Bank (PDB-101), CC BY 4.0"
+  short: "Illustration: RCSB PDB-101, CC BY 4.0"        # shown on the banner itself
+  url: "https://pdb101.rcsb.org/"
+profile_image: assets/img/profile/headshot.jpg
+
+defense_video:
+  heading: "My PhD research, explained simply"
+  caption_title: "Public defense, 27 June 2025."
+  description: >-
+    An entry-level presentation in which I explain my PhD work to a non-technical
+    audience of colleagues, friends and family.
+  # The site uses the YouTube video if youtube_id is set, otherwise the Google Drive embed.
+  youtube_id: ""        # e.g. "dQw4w9WgXcQ" (the part after watch?v=). Fill in after uploading.
+  drive_embed: "https://drive.google.com/file/d/1Snymk2LFgMjrGLjafg3wFN61m2kOZKKz/preview"

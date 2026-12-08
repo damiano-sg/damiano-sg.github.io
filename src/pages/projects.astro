@@ -1,0 +1,70 @@
+---
+// Projects & publications (content/projects.yaml), one case study per project, in file order.
+import '../styles/projects.css';
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { LINK_KINDS, boldName, getSite, img, parseTalk, projectMeta } from '../lib/content';
+
+const site = await getSite();
+const projects = await Promise.all(
+  (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).map(async (p) => ({
+    ...p,
+    full: p.data.figure ? (await getImage({ src: img(p.data.figure), width: 2000 })).src : undefined,
+  })),
+);
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base title="Projects" page="projects" description={`Research projects and publications by ${site.name}.`}>
+  <div class="wrap page">
+    <aside class="side" aria-label="Projects on this page">
+      <p class="lbl">Projects</p>
+      <nav data-spy>
+        {projects.map(({ id, data: p }, i) => <a href={`#${id}`}><span class="n">{num(i)}</span>{p.short}<span class="y">{p.year ?? ''}</span></a>)}
+      </nav>
+      <div class="icons"><a class="ib" href={site.all_publications_link}><Icon name="scholar" />All publications</a></div>
+    </aside>
+
+    <div>
+      <header class="top">
+        <h1>Projects &amp; publications</h1>
+        {site.projects_intro && <p class="dek">{site.projects_intro}</p>}
+      </header>
+
+      {projects.map(({ id, data: p, full }, i) => {
+        const talks = p.highlights.map(parseTalk);
+        return (
+          <section class="cs" id={id}>
+            <p class="eyebrow">{num(i)} · {projectMeta(p)}</p>
+            <h2 class="t">{p.title}</h2>
+            {p.authors && <p class="authors"><span set:html={boldName(p.authors, site.name)} />{p.authors.includes('*') && <span> (* equal contribution)</span>}</p>}
+            {p.figure && (
+              <figure class="fig" data-gallery>
+                <Image class="zoom" src={img(p.figure)} alt={`${p.short}: overview figure`} width={1200} data-full={full} />
+              </figure>
+            )}
+            <div class="cols">
+              <div class="prose"><p>{p.summary}</p>{p.details && <p>{p.details}</p>}</div>
+              <aside>
+                <div class="lk">
+                  {Object.entries(p.links).map(([k, u]) => <a href={u}><Icon name={LINK_KINDS[k]?.[0] ?? 'globe'} />{LINK_KINDS[k]?.[1] ?? k}</a>)}
+                  {p.slides && <button data-slides={p.slides} data-target={`slides-${id}`}><Icon name="slides" /><span>Slides</span></button>}
+                </div>
+                {talks.length > 0 && (
+                  <div class="callout">
+                    <p class="lbl">Presented at</p>
+                    <ul>{talks.map((t) => <li><span class={`k k-${t.kind}`}>{t.type}</span> {t.event}{t.place && `, ${t.place}`} {t.when && <span class="muted">· {t.when}</span>}</li>)}</ul>
+                  </div>
+                )}
+              </aside>
+            </div>
+            {p.slides && <div class="slides hidden" id={`slides-${id}`}></div>}
+          </section>
+        );
+      })}
+
+      <p class="scholar-note"><a class="ib" href={site.all_publications_link}><Icon name="scholar" />Go to Google Scholar for a complete list of my publications</a></p>
+    </div>
+  </div>
+</Base>

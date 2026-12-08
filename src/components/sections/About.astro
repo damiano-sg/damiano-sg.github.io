@@ -1,0 +1,21 @@
+---
+// "About me": text from content/prose/about.md, facts card from site.yaml → facts.
+import { getEntry, render } from 'astro:content';
+import { getSite } from '../../lib/content';
+const site = await getSite();
+const about = await getEntry('prose', 'about');
+if (!about) throw new Error('content/prose/about.md is missing');
+const { Content } = await render(about);
+---
+<section class="wrap hsec" id="about">
+  <p class="eyebrow">About</p>
+  <h2>{about.data.title}</h2>
+  <div class="about">
+    <div><Content /></div>
+    {site.facts.length > 0 && (
+      <dl class="facts">
+        {site.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+      </dl>
+    )}
+  </div>
+</section>

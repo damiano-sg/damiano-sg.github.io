@@ -1,0 +1,45 @@
+---
+// Useful resources (content/resources.yaml): searchable cards with category filters.
+import '../styles/resources.css';
+import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { domainOf, getSite, img, inlineMd, slugify } from '../lib/content';
+
+const site = await getSite();
+const res = (await getEntry('resources', 'main'))!.data;
+const banner = await getImage({ src: img(site.banner_image), width: 900, format: 'webp' });
+---
+<Base title="Resources" page="resources" description="Blog posts, papers and tools on machine learning and AI for biology that I find useful.">
+  <div class="wrap" data-scope>
+    <div class="phead">
+      <div class="t">
+        <p class="eyebrow">Reading list</p>
+        <h1>Useful resources</h1>
+        <p class="lead">{res.intro}</p>
+        <label class="search"><Icon name="search" /><input type="search" data-q placeholder="Search resources" aria-label="Search resources" /></label>
+      </div>
+      <div class="img" style={`background-image:url(${banner.src})`}>
+        <a class="credit" href={site.banner_credit.url}>{site.banner_credit.short ?? site.banner_credit.text}</a>
+      </div>
+    </div>
+
+    <div class="chips filters" role="group" aria-label="Filter by category">
+      <button class="chip" data-f="*" aria-pressed="true">All</button>
+      {res.categories.map((c) => <button class="chip" data-f={slugify(c.name)} aria-pressed="false">{c.name}</button>)}
+    </div>
+
+    <div class="rgrid">
+      {res.categories.flatMap((c) => c.items.map((it) => (
+        <article class="rcard" data-k={slugify(c.name)}>
+          <p class="cat">{c.name}</p>
+          <h2><a href={it.url}>{it.title}</a></h2>
+          <p set:html={inlineMd(it.text)} />
+          <span class="dom ext">{domainOf(it.url)}</span>
+        </article>
+      )))}
+    </div>
+    <p class="empty hidden" data-empty>Nothing matches your search.</p>
+  </div>
+</Base>

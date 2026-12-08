@@ -1,0 +1,18 @@
+---
+// News timeline from content/news.yaml (newest first). The first site.yaml → news_visible items show; the rest sit behind "Show all".
+import { getCollection } from 'astro:content';
+import { formatDate, getSite, inlineMd } from '../../lib/content';
+const site = await getSite();
+const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const n = site.news_visible;
+---
+<section class="wrap hsec" id="news">
+  <p class="eyebrow">News</p>
+  <h2>News &amp; highlights</h2>
+  <ol class="timeline collapsible" id="news-list">
+    {news.map(({ data }, i) => (
+      <li class:list={{ extra: i >= n }}><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time><span set:html={inlineMd(data.text)} /></li>
+    ))}
+  </ol>
+  {news.length > n && <button class="more-btn" data-more="news-list">Show all {news.length}</button>}
+</section>

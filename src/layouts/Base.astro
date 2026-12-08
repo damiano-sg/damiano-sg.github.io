@@ -1,0 +1,88 @@
+---
+// Shared page shell: <head>, header + phone menu, footer. Every page uses this layout.
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import { getSite, img, obfuscateEmail, pageUrl, url } from '../lib/content';
+import { socialIcon } from '../lib/icons';
+
+interface Props {
+  title?: string;        // page title (shown before the site title in the browser tab)
+  description?: string;  // search-engine / link-preview description
+  page?: string;         // nav "page" name of the current page, to highlight it
+}
+const { title, description, page } = Astro.props;
+const site = await getSite();
+const fullTitle = title ? `${title} · ${site.site_title}` : site.site_title;
+const desc = description ?? `${site.headline}. ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = await getImage({ src: img(site.profile_image), width: 800, height: 800, format: 'jpg' });
+const navLinks = site.nav.map((item) => ({ ...item, href: pageUrl(item.page), current: item.page === page }));
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <!-- Light mode by default; a visitor's light/dark choice is remembered on their device. -->
+    <script is:inline>
+      try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href={pageUrl('index')}>{site.site_title}</a>
+        <div class="right">
+          <nav class="links" aria-label="Main">
+            {navLinks.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+          </nav>
+          <button class="toggle" data-theme-toggle aria-label="Switch between light and dark mode">
+            <Icon name="moon" class="moon" /><Icon name="sun" class="sun" />
+          </button>
+          <button class="menu-btn" aria-expanded="false" aria-controls="menu-overlay">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="overlay" id="menu-overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="ov-top"><span class="brand">{site.site_title}</span><button class="ov-close" aria-label="Close menu">✕</button></div>
+      <nav class="ov-links" aria-label="Main">
+        {navLinks.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+      <div class="ov-foot">
+        <span>{site.emails.map((e, i) => <>{i > 0 && ' · '}<a data-email={obfuscateEmail(e)}>{obfuscateEmail(e)}</a></>)}</span>
+        <div class="icons">
+          {site.social.map((s) => <a class="ib round" href={s.url} title={s.label}><Icon name={socialIcon(s.label)} /><span class="visually-hidden">{s.label}</span></a>)}
+        </div>
+      </div>
+    </div>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>{site.emails.map((e, i) => <>{i > 0 && ' · '}<a data-email={obfuscateEmail(e)}>{obfuscateEmail(e)}</a></>)}</span>
+        <nav class="icons" aria-label="Profiles">
+          {site.social.map((s) => <a class="ib round" href={s.url} title={s.label}><Icon name={socialIcon(s.label)} /><span class="visually-hidden">{s.label}</span></a>)}
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+# Photo gallery ("Other interests" on the homepage): a mosaic, in the order listed here.
+# size: normal (1 tile), large (2x2 tiles) or wide (2 tiles side by side).
+# The mosaic fills gaps automatically, so you can add, remove or reorder photos freely.
+# Captions are empty: fill in a place/activity if you like (shown in the full-size viewer).
+- { file: assets/img/gallery/06-island-viewpoint.jpg,    size: large, caption: "" }
+- { file: assets/img/gallery/02-skiing.jpg,              size: normal, caption: "" }
+- { file: assets/img/gallery/04-climbing.jpg,            size: normal, caption: "" }
+- { file: assets/img/gallery/03-volcano-sunrise.jpg,     size: normal, caption: "" }
+- { file: assets/img/gallery/01-temple-rooftops.jpg,     size: normal, caption: "" }
+- { file: assets/img/gallery/05-street-photography.jpg,  size: normal, caption: "" }
+- { file: assets/img/gallery/08-scuba-diving.jpg,        size: wide,   caption: "" }
+- { file: assets/img/gallery/07-misty-hills.jpg,         size: normal, caption: "" }

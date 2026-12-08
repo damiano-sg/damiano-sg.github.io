@@ -1,0 +1,28 @@
+# Design prototypes (never commit)
+_design_lab/
+
+# Build output and generated types
+dist/
+.astro/
+
+# CV PDFs, generated from curriculum_vitae/ on every dev/build
+public/docs/Damiano-Sgarbossa-CV.pdf
+public/docs/Damiano-Sgarbossa-CV-short.pdf
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+
+# Environment variables
+.env
+.env.production
+
+# OS / editor
+.DS_Store
+.idea/
+
+# Raw exports and large media
+*.zip
+*.mp4

@@ -1,0 +1,53 @@
+/* =============================================================================
+   THEME: the one place to change the look of the whole site.
+   Colors (light + dark), font, sizes. Every other stylesheet reads these variables.
+
+   Chosen in the design rounds: font Literata for all text, palette "Deep Sea",
+   light mode by default (visitors can switch; their choice is remembered).
+   All text/background pairs pass WCAG AA contrast (>= 4.5:1) in both modes.
+   If you change a color, keep enough contrast: https://webaim.org/resources/contrastchecker/
+   ============================================================================= */
+
+/* ---- Colors: light mode (default) ------------------------------------------- */
+:root,
+[data-theme='light'] {
+  --bg: #f5f7fa;         /* page background */
+  --card: #ffffff;       /* cards, panels, buttons */
+  --ink: #0f1b2d;        /* headings, names, strong text */
+  --body: #2c3645;       /* body text */
+  --muted: #5c6878;      /* dates, captions, secondary text */
+  --rule: #dfe5ee;       /* hairlines and card borders */
+  --accent: #1d5ea8;     /* links, highlights, primary button */
+  --on-accent: #ffffff;  /* text on top of the accent color */
+  color-scheme: light;
+}
+
+/* ---- Colors: dark mode (when the visitor clicks the moon icon) --------------- */
+[data-theme='dark'] {
+  --bg: #07111f;
+  --card: #0e1b2e;
+  --ink: #e8f0fa;
+  --body: #c3cfdf;
+  --muted: #8798ae;
+  --rule: #1a2a40;
+  --accent: #79b8ff;
+  --on-accent: #04101f;
+  color-scheme: dark;
+}
+
+/* ---- Font, sizes, derived colors -------------------------------------------- */
+:root {
+  /* Font: Literata is self-hosted (package @fontsource-variable/literata, loaded in global.css).
+     To switch fonts, install another @fontsource package, import it in global.css and change this line. */
+  --font: 'Literata Variable', Georgia, serif;
+  --text-size: 17px;          /* body text size; headings scale from their own values */
+  --line-height: 1.7;
+  --max-width: 1100px;        /* width of the content column */
+  --radius: 14px;             /* corner rounding of cards */
+  --nav-height: 62px;
+
+  /* Derived from the colors above: no need to edit */
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+  --nav-bg: color-mix(in srgb, var(--bg) 82%, transparent);
+  --shadow: 0 16px 36px -20px color-mix(in srgb, var(--ink) 40%, transparent);
+}

@@ -1,0 +1,12 @@
+---
+// PhD defense video. Uses YouTube when site.yaml → defense_video.youtube_id is filled in, otherwise Google Drive.
+import { getSite } from '../../lib/content';
+const { defense_video: v } = await getSite();
+const src = v.youtube_id ? `https://www.youtube-nocookie.com/embed/${v.youtube_id}` : v.drive_embed;
+---
+<section class="wrap hsec" id="video">
+  <p class="eyebrow">Watch</p>
+  <h2>{v.heading}</h2>
+  <iframe class="video" src={src} title={v.heading} loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <p class="cap">{v.caption_title && <strong>{v.caption_title}</strong>} {v.description}</p>
+</section>

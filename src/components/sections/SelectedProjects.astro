@@ -1,0 +1,33 @@
+---
+// Project cards for every project with "selected: true" in content/projects.yaml.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import { LINK_KINDS, img, pageUrl, parseTalk, projectMeta, subtitle } from '../../lib/content';
+const projects = (await getCollection('projects')).filter((p) => p.data.selected).sort((a, b) => a.data.order - b.data.order);
+const award = (h: string[]) => h.map(parseTalk).find((t) => t.kind === 'award')?.type.replace(/\s*award$/i, '');
+---
+<section class="wrap hsec" id="projects">
+  <p class="eyebrow">Research</p>
+  <h2>Selected projects</h2>
+  <div class="cards">
+    {projects.map(({ id, data: p }) => {
+      const pic = p.thumb ?? p.figure;
+      const prize = award(p.highlights);
+      return (
+        <article class="card">
+          <div class="im">{pic && <Image src={img(pic)} alt="" width={400} />}</div>
+          <div class="b">
+            <p class="meta">{projectMeta(p)}{prize && <> · <span class="badge">★ {prize}</span></>}</p>
+            <h3><a href={`${pageUrl('projects')}#${id}`}>{p.short}</a></h3>
+            <p>{subtitle(p.title)}</p>
+            <div class="lk">
+              {Object.entries(p.links).map(([k, u]) => <a href={u}><Icon name={LINK_KINDS[k]?.[0] ?? 'globe'} />{k === 'video' ? 'Video' : (LINK_KINDS[k]?.[1] ?? k)}</a>)}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <a class="all" href={pageUrl('projects')}>See all my projects →</a>
+</section>

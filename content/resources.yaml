@@ -1,0 +1,37 @@
+# "Useful resources" page: one filter button per category.
+intro: "Here is a collection of blogposts, webpages, papers and other resources that I find quite useful"
+
+categories:
+  - name: Machine Learning
+    items:
+      - title: Sander Dieleman's blog
+        url: "https://sander.ai/"
+        text: "This is a very interesting blog from Sander Dieleman. Some of their blog posts that I find really illuminating are: [this post](https://sander.ai/2023/01/09/diffusion-language.html) on how to use diffusion to model sequence data and [this post](https://sander.ai/2025/04/15/latents.html) on generative models in latent space."
+      - title: A Visual Guide to Mamba and State Space Models
+        url: "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mamba-and-state"
+        text: "This is a detailed explanation on how Mamba models work and their difference with respect to transformers models from Maarten Grootendorst."
+      - title: Julia Turc (YouTube)
+        url: "https://www.youtube.com/@juliaturc1"
+        text: "A very good YouTube channel with in depth explanations of different novel techniques and architectures used in modern deep learning."
+
+  - name: AI & Biology
+    items:
+      - title: Owl Posting
+        url: "https://www.owlposting.com/"
+        text: "My favourite blogger writing about AI and Biology is Abhishaike. His blog, Owl Posting, is not only a nice way to keep up with what is happening in the field but is also full of useful resources with more in-depth explanations."
+      - title: A primer on AI in antibody engineering
+        url: "https://www.owlposting.com/p/a-primer-on-ai-in-antibody-engineering"
+        text: "A detailed primer on how AI is used for antibody engineering from Owl Posting."
+      - title: The Illustrated AlphaFold
+        url: "https://elanapearl.github.io/blog/2024/the-illustrated-alphafold/"
+        text: "An illustrated description of AlphaFold 2 architecture."
+      - title: Papers for protein design using DL
+        url: "https://github.com/Peldom/papers_for_protein_design_using_DL"
+        text: "A weekly updated list of papers on AI for protein design."
+
+  - name: Tools
+    items:
+      - { title: PDB-101,             url: "https://pdb101.rcsb.org/",       text: "The training/outreach online portal of RCSB PDB." }
+      - { title: Molstar,             url: "https://molstar.org/",           text: "A web-based open source toolkit for visualizing molecular data." }
+      - { title: BioIcons,            url: "https://bioicons.com/",          text: "A library of high quality science illustrations under permissive license from Simon Duerr." }
+      - { title: Our World in Data,   url: "https://ourworldindata.org/",    text: "My go-to website if I need some unbiased and data-centric source of information on a topic." }

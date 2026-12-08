@@ -1,0 +1,95 @@
+# Curriculum Vitae (web overview). The full details live in the downloadable PDFs.
+# Sections: experience, education, awards, talks. Skills/teaching/etc. stay PDF-only by design.
+
+downloads:
+  - { label: Download my full CV,  file: docs/Damiano-Sgarbossa-CV.pdf }
+  - { label: Download my short CV, file: docs/Damiano-Sgarbossa-CV-short.pdf }
+
+experience:
+  - dates: "Jan 2026 - Present"
+    role: AI Scientist
+    org: Botnar Institute of Immune Engineering (BIIE)
+    org_url: "https://immune.engineering/"
+    location: Basel, Switzerland
+    bullets:
+      - "Engineered a leakage-audited corpus of hundreds of millions of protein and antibody sequences and ran multi-week distributed mid-training of an antibody-specialized protein language model (ESM-C) on multi-GPU HPC clusters."
+      - "Removed memory and I/O bottlenecks on those datasets with an out-of-core SQLite-indexed data loader, packed variable-length FlashAttention training and fault-tolerant, resumable Slurm harnesses across A100 and GH200 nodes, delivering order-of-magnitude gains in training throughput."
+      - "Built multi-GPU candidate generation pipelines and a repertoire-selection workbench with complete-linkage HCDR3 clustering, germline and numbering validation (IMGT/Chothia), humanness and developability filtering and AlphaFold3-based structural ranking, generating millions of antibody candidates and delivering filtered libraries to experimental colleagues."
+      - "Designed and evaluated conditional generative architectures for de novo antibody design, comparing models trained from scratch with pretrained backbones and parameter-efficient adaptation, and guided architecture selection through systematic controls and ablations."
+  - dates: "Apr 2021 - Jun 2025"
+    role: PhD in Computational and Quantitative Biology
+    org: EPFL (Bitbol Lab)
+    org_url: "https://www.epfl.ch/labs/bitbol-lab"
+    location: Lausanne, Switzerland
+    bullets:
+      - "Specialized in: Protein Language Models, Generative AI for Protein Design, State Space Models, Mechanistic Interpretability."
+      - "Designed and trained large-scale Transformers and State Space Models (Mamba) on biological sequences across MLM, CLM, discrete diffusion and retrieval-augmented objectives (PyTorch, PyTorch Lightning, Hugging Face), producing open-source models including ProtMamba (alignment-free homology conditioning) and RAG-ESM (lightweight retrieval-augmented ESM-2)."
+      - "Developed differentiable sequence-pairing (DiffPALM) and iterative masked-sampling methods across large sequence and structural databases (UniProt, OAS, InterPro, PDB, SAbDab, DIPS, AFDB), improving protein-complex prediction by AlphaFold-Multimer and characterizing how MSA-based language models encode phylogenetic and co-evolutionary structure."
+      - "Published 5 peer-reviewed papers (4 first or co-first author) in PNAS, Nature Communications, eLife, PRX Life and Bioinformatics, earning ICML and ICLR workshop honors and talks at international ML and structural biology venues."
+  - dates: "Jun 2024 - Aug 2024"
+    role: AI Research Intern
+    org: Absci
+    org_url: "https://www.absci.com"
+    location: New York City, USA
+    bullets:
+      - "Led sequence-modeling workstreams to improve the in-house generative models for de novo antibody design, advancing antigen/epitope conditioning and CDR sequence sampling via discrete sequence diffusion."
+      - "Built scalable ingestion and curation pipelines across public and proprietary antibody sequence databases and finetuned pretrained protein language models on internal repertoires to support generative antibody design workflows."
+  - dates: "Oct 2020 - Oct 2021"
+    role: Research Assistant
+    org: Venice Long Data
+    org_url: "https://venice-long-data.it"
+    location: Venice, Italy
+    bullets:
+      - "Built early applied-NLP pipelines (Python, spaCy, NLTK, TF-IDF, BERT embeddings) and hierarchical-clustering document similarity networks over historical Venice Senate records, to study long-term social and economic trends."
+
+education:
+  - dates: "2021 - 2025"
+    school: École Polytechnique Fédérale de Lausanne (EPFL)
+    degree: PhD in Computational and Quantitative Biology
+    thesis: { title: "Revealing and exploiting coevolution through protein language models", url: "https://infoscience.epfl.ch/entities/publication/e9db00fb-c50e-4a2e-9647-e5e1438e12fd" }
+    advisors: Anne-Florence Bitbol
+  - dates: "2018 - 2020"
+    school: University of Padova
+    degree: "MSc in Physics - GPA: 110/110 cum laude"
+    thesis: { title: "The effect of Delayed Dynamics on the Stability of Ecosystems", url: "https://thesis.unipd.it/handle/20.500.12608/22815" }
+    advisors: Samir Suweis, Sandro Azaele
+  - dates: "2015 - 2018"
+    school: University of Padova
+    degree: "BSc in Physics - GPA: 109/110"
+    thesis: { title: "Generazione e caratterizzazione di gocce in una piattaforma opto-microfluidica di LiNbO3 in configurazione di co-flow", url: "https://thesis.unipd.it/handle/20.500.12608/24232" }
+    advisors: Cinzia Sada, Riccardo Zamboni
+
+awards:
+  - date: 2025-04
+    title: Spotlight paper (ICLR Workshop)
+    work: "RAG-ESM: Improving pretrained protein language models via sequence retrieval."
+    venue: ICLR MLGenX Workshop. International Conference on Learning Representations (ICLR), Singapore.
+  - date: 2024-07-26
+    title: Best paper award (ICML Workshop)
+    work: "ProtMamba: a homology-aware but alignment-free protein state space model."
+    venue: ICML Workshop on Accessible and Efficient Foundation Models for Biological Discovery. 41st International Conference of Machine Learning (ICML), Vienna, Austria.
+  - date: 2022-07-22
+    title: Contributed talk award (ICML Workshop)
+    work: Generative power of a protein language model trained on multiple sequence alignments.
+    venue: ICML Workshop on Computational Biology. 39th International Conference of Machine Learning (ICML), Baltimore, USA.
+
+talks:   # grouped by paper; each line: "Type: Event, Place (Mon YYYY)"
+  - paper: "RAG-ESM: Improving pretrained protein language models via sequence retrieval"
+    items:
+      - "Spotlight paper: ICLR MLGenX Workshop, Singapore (Apr 2025)"
+  - paper: "ProtMamba: a homology-aware but alignment-free protein state space model"
+    items:
+      - "Best paper award: ICML AccMLBio Workshop, Vienna (Jul 2024)"
+      - "Poster: ICLR MLGenX and GEM Workshops, Vienna (May 2024)"
+  - paper: "Pairing interacting protein sequences using masked language modeling"
+    items:
+      - "Contributed talk: Natural Language Processing in Biology and Chemistry, Bern (Mar 2024)"
+      - "Contributed talk: EMBO Workshop on Computational Structural Biology, Heidelberg (Dec 2023)"
+      - "Poster: NeurIPS Workshop on Machine Learning in Structural Biology, New Orleans (Dec 2022)"
+  - paper: "Generative power of a protein language model trained on multiple sequence alignments"
+    items:
+      - "Poster: Biological sequence variation. From statistical modeling to structure, function, and evolutionary dynamics, Cargèse (Apr 2023)"
+      - "Contributed talk: ICML Workshop on Computational Biology, Baltimore (Jul 2022)"
+      - "Contributed talk: 2nd Biology for Physics conference, Barcelona (Jul 2022)"
+      - "Contributed talk: AI4Science Day at EPFL, Lausanne (Jun 2022)"
+      - "Poster: International Course on Multiscale Integration in biological systems, Paris (Nov 2021)"

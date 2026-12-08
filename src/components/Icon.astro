@@ -1,0 +1,10 @@
+---
+// <Icon name="github" /> renders one of the inline SVG icons from src/lib/icons.ts.
+import { ICONS } from '../lib/icons';
+interface Props { name: string; class?: string }
+const { name, class: cls } = Astro.props;
+const svg = ICONS[name];
+if (!svg) throw new Error(`Unknown icon "${name}" (see src/lib/icons.ts)`);
+const html = cls ? svg.replace('<svg ', `<svg class="${cls}" `) : svg;
+---
+<Fragment set:html={html} />

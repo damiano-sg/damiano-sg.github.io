@@ -1,0 +1,29 @@
+---
+// "Other interests": text from content/prose/interests.md, photo mosaic from content/gallery.yaml.
+import { Image, getImage } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
+import { img } from '../../lib/content';
+const intro = await getEntry('prose', 'interests');
+if (!intro) throw new Error('content/prose/interests.md is missing');
+const { Content } = await render(intro);
+const photos = await Promise.all(
+  (await getCollection('gallery')).map(async ({ data }) => ({
+    ...data,
+    full: (await getImage({ src: img(data.file), width: 1800 })).src,
+  })),
+);
+const width = { normal: 480, wide: 900, large: 900 } as const;
+// Alt text: the caption, or else the file name ("06-island-viewpoint.jpg" -> "Island viewpoint")
+const alt = (p: { caption: string; file: string }) =>
+  p.caption || p.file.split('/').pop()!.replace(/\.\w+$/, '').replace(/^\d+-/, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+---
+<section class="wrap hsec" id="interests">
+  <p class="eyebrow">Offline</p>
+  <h2>{intro.data.title}</h2>
+  <div class="interests"><Content /></div>
+  <div class="bento" data-gallery>
+    {photos.map((p) => (
+      <Image class:list={['zoom', p.size !== 'normal' && p.size]} src={img(p.file)} alt={alt(p)} width={width[p.size]} data-full={p.full} data-caption={p.caption || undefined} />
+    ))}
+  </div>
+</section>

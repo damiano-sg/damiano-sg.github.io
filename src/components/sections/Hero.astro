@@ -1,0 +1,33 @@
+---
+// Homepage hero: banner, portrait, name, tagline and the quick-link buttons (site.yaml → hero_links).
+import { Image, getImage } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { getSite, img, obfuscateEmail, url } from '../../lib/content';
+import { socialIcon } from '../../lib/icons';
+
+const site = await getSite();
+const banner = await getImage({ src: img(site.banner_image), width: 2000, format: 'webp' });
+const links = site.hero_links.map((name) => {
+  if (name === 'cv') return { label: 'CV', href: url(site.cv.full), icon: 'cv', primary: true };
+  if (name === 'email') return { label: 'Email', email: obfuscateEmail(site.emails[0]), icon: 'mail' };
+  const s = site.social.find((x) => x.label.toLowerCase() === name.toLowerCase());
+  if (!s) throw new Error(`hero_links: "${name}" is not "cv", "email" or a label under "social" in site.yaml`);
+  return { label: s.label, href: s.url, icon: socialIcon(s.label) };
+});
+---
+<div class="banner" style={`background-image:url(${banner.src})`}>
+  <a class="credit" href={site.banner_credit.url}>{site.banner_credit.short ?? site.banner_credit.text}</a>
+</div>
+<div class="wrap">
+  <div class="id">
+    <Image src={img(site.profile_image)} alt={`Portrait of ${site.name}`} width={340} height={340} loading="eager" />
+    <div>
+      {site.kicker && <p class="kicker">{site.kicker}</p>}
+      <h1>{site.name}</h1>
+      <p class="dek">{site.tagline}</p>
+    </div>
+  </div>
+  <nav class="icons hero" aria-label="Quick links">
+    {links.map((l) => <a class:list={['ib', { primary: l.primary }]} href={l.href} data-email={l.email} data-keep-label={l.email && ''} title={l.email}><Icon name={l.icon} />{l.label}</a>)}
+  </nav>
+</div>

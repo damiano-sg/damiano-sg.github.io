@@ -1,0 +1,164 @@
+# Projects & publications, shown in this order on the Projects page.
+# selected: true  -> also shown in "Selected projects" on the homepage.
+# slides: public Google Slides "embed" link, opened with the Slides button.
+
+- id: rag-esm
+  short: RAG-ESM
+  title: "RAG-ESM: Improving pretrained protein language models via sequence retrieval"
+  authors: "Damiano Sgarbossa, Anne-Florence Bitbol"
+  venue: PRX Life
+  year: 2025
+  selected: true
+  thumb: assets/img/projects/rag-esm-thumb.jpg
+  figure: assets/img/projects/rag-esm-figure.jpg
+  tags: [protein language models, retrieval, diffusion]
+  summary: >-
+    We introduce RAG-ESM, a retrieval-augmented-generation framework that allows us to condition
+    pretrained ESM2 protein language models on homologous sequences, using a minimal number of
+    additional cross-attention parameters and minimal computational cost.
+  details: >-
+    We show that RAG-ESM models outperform larger ESM2 models for masked amino acid prediction.
+    We find that sequence alignment capabilities spontaneously emerge in specific cross-attention
+    heads of RAG-ESM. By using a discrete diffusion objective for training, and by conditioning on
+    homologs during inference, RAG-ESM reaches state-of-the-art performance for conditional protein
+    sequence generation and motif scaffolding, among sequence-based models.
+  links:
+    paper: "https://journals.aps.org/prxlife/abstract/10.1103/db1b-hy16"
+    code: "https://github.com/Bitbol-Lab/rag-esm"
+  slides: "https://docs.google.com/presentation/d/1oj7NTQEohwGWexlt0bt4q_YiZ2nRd_hS6v3Y4EhUBI0/embed"
+  highlights:
+    - "Spotlight paper: ICLR MLGenX Workshop, Singapore (Apr 2025)"
+
+- id: protmamba
+  short: ProtMamba
+  title: "ProtMamba: a homology-aware but alignment-free protein state space model"
+  authors: "Damiano Sgarbossa*, Cyril Malbranke*, Anne-Florence Bitbol"
+  venue: Bioinformatics
+  year: 2025
+  selected: true
+  thumb: assets/img/projects/protmamba-thumb.jpg
+  figure: assets/img/projects/protmamba-figure.jpg
+  tags: [state space models, protein design, generative models]
+  summary: >-
+    We present ProtMamba, a homology-aware but alignment-free protein language model based on the
+    Mamba architecture. In contrast with attention-based models, ProtMamba efficiently handles very
+    long context, comprising hundreds of protein sequences. It is also computationally efficient.
+  details: >-
+    We train ProtMamba on a large dataset of concatenated homologous sequences, using two GPUs. We
+    combine autoregressive modeling and masked language modeling through a fill-in-the-middle
+    training objective. This makes the model adapted to various protein design applications. We
+    demonstrate ProtMamba’s usefulness for sequence generation, motif inpainting, fitness
+    prediction, and modeling intrinsically disordered regions. For homolog-conditioned sequence
+    generation, ProtMamba outperforms state-of-the-art models.
+  links:
+    paper: "https://academic.oup.com/bioinformatics/article/41/6/btaf348/8161314"
+    code: "https://github.com/Bitbol-Lab/ProtMamba-ssm"
+    video: "https://slideslive.com/39022219/spotlight-session-1?ref=speaker-110457"
+  slides: "https://docs.google.com/presentation/d/1uZmCNbFibFuXAC-WJlEoj8dw_WsrLk5WXOE7gT3qIOM/embed"
+  highlights:
+    - "Best paper award: ICML AccMLBio Workshop, Vienna (Jul 2024)"
+    - "Poster: ICLR MLGenX and GEM Workshops, Vienna (May 2024)"
+
+- id: diffpalm
+  short: DiffPALM
+  title: "Pairing interacting protein sequences using masked language modeling"
+  authors: "Damiano Sgarbossa*, Umberto Lupo*, Anne-Florence Bitbol"
+  venue: PNAS
+  year: 2024
+  selected: true
+  thumb: assets/img/projects/diffpalm-thumb.jpg
+  figure: assets/img/projects/diffpalm-figure.jpg
+  tags: [protein-protein interactions, MSA Transformer, structure prediction]
+  summary: >-
+    We introduce DiffPALM, a method to pair interacting partners among the paralogs of two protein
+    families by exploiting the ability of MSA Transformer to fill in masked amino acids in multiple
+    sequence alignments using the surrounding context.
+  details: >-
+    Relying on MSA Transformer without fine-tuning, DiffPALM outperforms existing coevolution-based
+    pairing methods on difficult benchmarks of shallow multiple sequence alignments extracted from
+    ubiquitous prokaryotic protein datasets. Paired alignments of interacting protein sequences are a
+    crucial ingredient of supervised deep learning methods to predict the three-dimensional structure
+    of protein complexes. Starting from sequences paired by DiffPALM substantially improves the
+    structure prediction of eukaryotic protein complexes by AlphaFold-Multimer.
+  links:
+    paper: "https://www.pnas.org/doi/10.1073/pnas.2311887121"
+    code: "https://github.com/Bitbol-Lab/DiffPALM"
+    video: "https://www.youtube.com/watch?v=e26XR5-X93o"
+  slides: "https://docs.google.com/presentation/d/1luLQKj3zCYwcMzRCiMzmVDxqgi3QWvoIplfj5sm067M/embed"
+  highlights:
+    - "Contributed talk: Natural Language Processing in Biology and Chemistry, Bern (Mar 2024)"
+    - "Contributed talk: EMBO Workshop on Computational Structural Biology, Heidelberg (Dec 2023)"
+    - "Poster: NeurIPS Workshop on Machine Learning in Structural Biology, New Orleans (Dec 2022)"
+
+- id: iterative-masking
+  short: Iterative Masking
+  title: "Generative power of a protein language model trained on multiple sequence alignments"
+  authors: "Damiano Sgarbossa, Umberto Lupo, Anne-Florence Bitbol"
+  venue: eLife
+  year: 2023
+  selected: false
+  figure: assets/img/projects/iterative-masking-figure.jpg
+  tags: [MSA Transformer, sequence generation]
+  summary: >-
+    Protein language models trained on multiple sequence alignments, such as MSA Transformer, are
+    highly attractive candidates to generate novel sequences belonging to protein families. We propose
+    and test an iterative method that directly employs the masked language modeling objective to
+    generate sequences using MSA Transformer.
+  details: >-
+    We demonstrate that the resulting sequences score as well as natural sequences, for homology,
+    coevolution, and structure-based measures. For large protein families, our synthetic sequences
+    have similar or better properties compared to sequences generated by Potts models. Moreover, for
+    small protein families, our generation method based on MSA Transformer outperforms Potts models.
+    Our method also more accurately reproduces the higher-order statistics and the distribution of
+    sequences in sequence space of natural data than Potts models.
+  links:
+    paper: "https://elifesciences.org/articles/79854"
+    code: "https://github.com/Bitbol-Lab/Iterative_masking"
+    video: "https://slideslive.com/38988005/generative-power-of-a-protein-language-model-trained-on-multiple-sequence-alignments"
+  slides: "https://docs.google.com/presentation/d/1TWoLkVfBllWHHrw6N-E_Y4I5ohMNNhDu_b-K9Cx66yg/embed"
+  highlights:
+    - "Contributed talk award: ICML Workshop on Computational Biology, Baltimore (Jul 2022)"
+
+- id: phylogeny-msa-transformer
+  short: Phylogeny in MSA Transformer
+  title: "Protein language models trained on multiple sequence alignments learn phylogenetic relationships"
+  authors: "Umberto Lupo, Damiano Sgarbossa, Anne-Florence Bitbol"
+  venue: Nature Communications
+  year: 2022
+  selected: false
+  figure: assets/img/projects/phylogeny-msa-figure.jpg
+  tags: [interpretability, phylogeny, MSA Transformer]
+  summary: >-
+    Simple combinations of MSA Transformer’s row attentions have led to state-of-the-art unsupervised
+    structural contact prediction. We demonstrate that similarly simple, and universal, combinations
+    of MSA Transformer’s column attentions strongly correlate with Hamming distances between sequences
+    in MSAs. Therefore, MSA-based language models encode detailed phylogenetic relationships.
+  details: >-
+    We further show that these models can separate coevolutionary signals encoding functional and
+    structural constraints from phylogenetic correlations reflecting historical contingency. To assess
+    this, we generate synthetic MSAs, either without or with phylogeny, from Potts models trained on
+    natural MSAs. We find that unsupervised contact prediction is substantially more resilient to
+    phylogenetic noise when using MSA Transformer versus inferred Potts models.
+  links:
+    paper: "https://www.nature.com/articles/s41467-022-34032-y"
+    code: "https://github.com/Bitbol-Lab/Phylogeny-MSA-Transformer"
+
+- id: venice-long-data
+  short: Venice Long Data
+  title: "The Venice Long Data platform"
+  selected: false
+  figure: assets/img/projects/venice-long-data.jpg
+  tags: [NLP, digital humanities, network science]
+  summary: >-
+    Venice Long Data is an interdisciplinary research initiative that applies data science and
+    artificial intelligence to the study of historical archives. Based in Venice, one of the richest
+    archival centers in the world, the project seeks to digitize, transcribe, and analyze centuries of
+    documents preserved in the Venetian State Archives and related institutions.
+  details: >-
+    By combining methods from network science, natural language processing, and digital humanities,
+    Venice Long Data transforms archival records into interconnected datasets that can be explored and
+    visualized. The project aims to reconstruct historical relationships among people, institutions,
+    and events, revealing long-term social, economic, and cultural patterns across the Mediterranean world.
+  links:
+    website: "https://venice-long-data.it/"
+

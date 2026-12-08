@@ -1,0 +1,77 @@
+---
+// CV overview page (content/cv.yaml). The full CV is the PDF built from curriculum_vitae/.
+import '../styles/cv.css';
+import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { dashes, getSite, img, monthYear, parseTalk, url, yearRange } from '../lib/content';
+
+const site = await getSite();
+const cv = (await getEntry('cv', 'main'))!.data;
+const banner = await getImage({ src: img(site.banner_image), width: 2000, format: 'webp' });
+const talkGroups = cv.talks.map((g) => ({ paper: g.paper, items: g.items.map(parseTalk) }));
+---
+<Base title="Curriculum Vitae" page="cv" description={`Curriculum Vitae of ${site.name}: experience, education, awards and talks.`}>
+  <div class="phead" style={`background-image:url(${banner.src})`}>
+    <a class="credit" href={site.banner_credit.url}>{site.banner_credit.short ?? site.banner_credit.text}</a>
+  </div>
+  <div class="wrap">
+    <div class="intro">
+      <div><h1>Curriculum Vitae</h1>{cv.intro && <p class="lead">{cv.intro}</p>}</div>
+      <div class="icons">
+        {cv.downloads.map((d, i) => <a class:list={['ib', { primary: i === 0 }]} href={url(d.file)}><Icon name="download" />{d.label}</a>)}
+      </div>
+    </div>
+
+    <h2 class="sec" id="experience">Experience</h2>
+    {cv.experience.map((e) => (
+      <div class="row">
+        <div class="when">{dashes(e.dates)}</div>
+        <div>
+          <h3>{e.role}</h3>
+          <p class="org">{e.org_url ? <a href={e.org_url}>{e.org}</a> : e.org}{e.location && ` · ${e.location}`}</p>
+          {e.bullets.length > 0 && <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>}
+        </div>
+      </div>
+    ))}
+
+    <h2 class="sec" id="education">Education</h2>
+    {cv.education.map((e) => (
+      <div class="row">
+        <div class="when">{dashes(e.dates)}</div>
+        <div>
+          <h3>{e.degree}</h3>
+          <p class="org">{e.school}</p>
+          {e.thesis && <p>Thesis: <a href={e.thesis.url}><em>{e.thesis.title}</em></a></p>}
+          {e.advisors && <p class="muted">{e.advisors.includes(',') ? 'Advisors' : 'Advisor'}: {e.advisors}</p>}
+        </div>
+      </div>
+    ))}
+
+    <h2 class="sec" id="awards">Awards</h2>
+    {cv.awards.map((a) => (
+      <div class="row">
+        <div class="when">{monthYear(a.date)}</div>
+        <div>
+          <h3>{a.title}</h3>
+          <p><em>{a.work}</em></p>
+          <p class="muted">{a.venue}</p>
+        </div>
+      </div>
+    ))}
+
+    <h2 class="sec" id="talks">Talks &amp; posters</h2>
+    {talkGroups.map((g) => (
+      <div class="row">
+        <div class="when">{yearRange(g.items)}</div>
+        <div>
+          <h3 class="paper">{g.paper}</h3>
+          <ul class="talks">
+            {g.items.map((t) => <li><span class={`k k-${t.kind}`}>{t.type}</span> {t.event}{t.place && `, ${t.place}`} {t.when && <span class="muted">· {t.when}</span>}</li>)}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</Base>
